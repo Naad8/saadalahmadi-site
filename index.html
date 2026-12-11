@@ -10,18 +10,45 @@
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
 <link rel="icon" href="assets/cover.jpg">
+<style>
+.order{display:grid;grid-template-columns:1.1fr .9fr;gap:26px;margin-top:22px;align-items:start}
+.of{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px}
+.of label{display:block;font-weight:700;color:var(--ink);font-size:15px;margin:14px 0 6px}
+.of label:first-child{margin-top:0}
+.of input[type=text],.of input[type=tel],.of input[type=number],.of textarea{width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:8px;font-family:inherit;font-size:16px;background:#fff}
+.of input:focus,.of textarea:focus{outline:none;border-color:var(--gold)}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opt{position:relative;display:block;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;font-weight:600;font-size:15px;color:var(--ink);margin:0!important}
+.opt input{position:absolute;opacity:0}
+.opt small{display:block;font-weight:400;color:var(--muted);font-size:13.5px}
+.opt b{color:var(--gold);font-size:18px}
+.opt:has(input:checked){border-color:var(--ink);background:var(--cream);box-shadow:inset 0 0 0 1px var(--ink)}
+.sum{background:var(--ink);color:#fff;border-radius:14px;padding:22px;position:sticky;top:76px}
+.sum h3{margin:0 0 10px;color:var(--gold2);font-size:19px}
+.sum .row{display:flex;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,.12);padding:7px 0;font-size:15px;color:#dfe8e3}
+.sum .tot{display:flex;justify-content:space-between;align-items:baseline;margin-top:12px;font-weight:800}
+.sum .tot span:last-child{color:var(--gold2);font-size:26px}
+.sum .ship{font-size:13.5px;color:#b9c7c0;margin-top:6px;min-height:20px}
+.sum .incl{font-size:13.5px;color:var(--gold2);margin-top:8px}
+.send{display:grid;gap:10px;margin-top:18px}
+.btn.wa{background:#1f9d55;border-color:#1f9d55;color:#fff;text-align:center}
+.btn.em{background:transparent;border-color:var(--gold);color:var(--gold2);text-align:center}
+.oerr{color:#f0a493;font-size:14px;min-height:20px;margin-top:8px}
+.thanks{background:#e5f2ea;border:1px solid #b9dcc6;color:#1F5C3F;border-radius:10px;padding:12px 16px;font-weight:700;margin-top:16px}
+@media (max-width:760px){.order{grid-template-columns:1fr}.sum{position:static}.opts{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
 <header class="top"><div class="wrap bar">
 <a class="brand" href="">منظومة الأداء المتكاملة</a>
-<nav><a href="#book">الكتاب</a><a href="#audience">لمن الكتاب</a><a href="toolkit/" class="pill">الحقيبة الرقمية</a></nav>
+<nav><a href="#book">الكتاب</a><a href="#audience">لمن الكتاب</a><a href="#order">اطلب نسختك</a><a href="toolkit/" class="pill">الحقيبة الرقمية</a></nav>
 </div></header>
 <section class="hero"><div class="wrap">
 <div>
 <h1>منظومة الأداء المتكاملة</h1>
 <p class="sub">من التقييم الدوري إلى القيادة بالبيانات</p>
 <p>كتاب مهني تطبيقي يشرح كيف تتحول نتائج تقييم الأداء من درجات تُحفظ في الملفات إلى قرارات في التطوير وتخطيط القوى العاملة والتعاقب الوظيفي والمكافآت. ومعه حقيبة رقمية من سبع وعشرين أداة جاهزة للتطبيق.</p>
-<div class="btns"><a class="btn solid" href="toolkit/">الدخول إلى الحقيبة الرقمية</a><a class="btn ghost" href="#book">عن الكتاب</a></div>
+<div class="btns"><a class="btn solid" href="#order">اطلب نسختك</a><a class="btn ghost" href="toolkit/">الدخول إلى الحقيبة الرقمية</a></div>
 </div>
 <img class="cover" src="assets/cover.jpg" alt="غلاف كتاب منظومة الأداء المتكاملة">
 </div></section>
@@ -52,9 +79,105 @@
 <p class="lead">أدوات الكتاب السبع والعشرون في ملفات Excel، بقوائم منسدلة ومعادلات جاهزة. الدخول إليها بالرمز المطبوع في صفحة «الوصول إلى حقيبة الأدوات الرقمية» في آخر الكتاب.</p>
 <div class="btns"><a class="btn solid" href="toolkit/">الدخول إلى الحقيبة</a></div>
 </div></section>
+<section class="alt" id="order"><div class="wrap">
+<h2>اطلب نسختك</h2>
+<p class="lead">املأ البيانات واختر طريقة الإرسال، وسنتواصل معك لتأكيد الطلب. السعر يشمل حقيبة الأدوات الرقمية (٢٧ أداة).</p>
+<div id="thanks" class="thanks hidden">وصلنا طلبك، شكراً لك. سنتواصل معك قريباً لتأكيده.</div>
+<div class="order">
+<form class="of" id="oform" method="POST" action="">
+<label for="o-name">الاسم</label>
+<input type="text" id="o-name" name="الاسم" autocomplete="name" required>
+<label for="o-phone">رقم الجوال</label>
+<input type="tel" id="o-phone" name="الجوال" autocomplete="tel" inputmode="tel" placeholder="05XXXXXXXX" required>
+<label>النسخة</label>
+<div class="opts">
+<label class="opt"><input type="radio" name="النسخة" value="ملونة" data-price="85" checked>النسخة الملونة<small><b>٨٥</b> ريالاً</small></label>
+<label class="opt"><input type="radio" name="النسخة" value="عادية" data-price="55">النسخة العادية<small><b>٥٥</b> ريالاً</small></label>
+</div>
+<label for="o-qty">عدد النسخ</label>
+<input type="number" id="o-qty" name="الكمية" min="1" max="50" value="1" inputmode="numeric">
+<label>طريقة الاستلام</label>
+<div class="opts">
+<label class="opt"><input type="radio" name="الاستلام" value="شحن داخل المملكة" checked>شحن داخل المملكة<small>تكلفة الشحن تحدد عند التواصل</small></label>
+<label class="opt"><input type="radio" name="الاستلام" value="استلام من مكتبة في الرياض">استلام من مكتبة في الرياض<small>نبلغك بموقع المكتبة لاحقاً</small></label>
+</div>
+<div id="shipf">
+<label for="o-city">المدينة</label>
+<input type="text" id="o-city" name="المدينة" autocomplete="address-level2">
+<label for="o-addr">العنوان أو الحي</label>
+<input type="text" id="o-addr" name="العنوان" autocomplete="street-address">
+</div>
+<label for="o-note">ملاحظات (اختياري)</label>
+<textarea id="o-note" name="ملاحظات" rows="2"></textarea>
+<input type="hidden" name="المجموع" id="o-total">
+<input type="hidden" name="_subject" value="طلب شراء جديد — منظومة الأداء المتكاملة">
+<input type="hidden" name="_template" value="table">
+<input type="hidden" name="_next" value="https://saadalahmadi.sa/?ordered=1#order">
+<input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+</form>
+<aside class="sum">
+<h3>ملخص الطلب</h3>
+<div class="row"><span>النسخة</span><span id="s-ed">ملونة</span></div>
+<div class="row"><span>سعر النسخة</span><span id="s-pr">٨٥ ريالاً</span></div>
+<div class="row"><span>عدد النسخ</span><span id="s-q">١</span></div>
+<div class="tot"><span>المجموع</span><span id="s-tot">٨٥ ريالاً</span></div>
+<div class="ship" id="s-ship">+ تكلفة الشحن تحدد عند التواصل</div>
+<div class="incl">✓ يشمل حقيبة الأدوات الرقمية</div>
+<div class="send">
+<button type="button" class="btn wa" id="b-wa">إرسال الطلب عبر واتساب</button>
+<button type="button" class="btn em" id="b-em">إرسال الطلب عبر البريد</button>
+</div>
+<div class="oerr" id="o-err"></div>
+</aside>
+</div>
+</div></section>
 <footer class="foot"><div class="wrap">
 <p>© ١٤٤٨هـ سعد بن عوض الأحمدي. الأدوات مرخّصة لمقتني الكتاب للاستخدام الفردي والمؤسسي الداخلي، ولا يجوز إعادة نشرها أو بيعها.</p>
 </div></footer>
+<script>
+/* ===== الإعدادات: عدّل السطرين التاليين فقط ===== */
+const WA_NUMBER = "9665XXXXXXXX";        // رقم الواتساب بالصيغة الدولية بدون + أو أصفار، مثال: 966501234567
+const ORDER_EMAIL = "your-email@example.com"; // البريد الذي تصله الطلبات
+/* ================================================ */
+(function(){
+  const f=document.getElementById('oform'), $=id=>document.getElementById(id);
+  const ar=n=>String(n).replace(/[0-9]/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+  const val=n=>{const r=f.querySelector('input[name="'+n+'"]:checked');return r?r:null};
+  function calc(){
+    const ed=val('النسخة'), price=+ed.dataset.price;
+    let q=parseInt($('o-qty').value,10); if(!(q>=1)) q=1; if(q>50) q=50;
+    const tot=price*q, ship=val('الاستلام').value.indexOf('شحن')===0;
+    $('s-ed').textContent=ed.value; $('s-pr').textContent=ar(price)+' ريالاً';
+    $('s-q').textContent=ar(q); $('s-tot').textContent=ar(tot)+' ريالاً';
+    $('s-ship').textContent=ship?'+ تكلفة الشحن تحدد عند التواصل':'الاستلام من مكتبة في الرياض، نبلغك بموقعها لاحقاً';
+    $('shipf').classList.toggle('hidden',!ship);
+    $('o-total').value=tot+' ريال';
+    return {ed:ed.value,price,q,tot,ship};
+  }
+  f.addEventListener('input',calc); f.addEventListener('change',calc); calc();
+  function check(){
+    const c=calc(); let m='';
+    if(!$('o-name').value.trim()) m='فضلاً اكتب الاسم.';
+    else if($('o-phone').value.replace(/\D/g,'').length<9) m='فضلاً اكتب رقم جوال صحيح.';
+    else if(c.ship && !$('o-city').value.trim()) m='فضلاً اكتب المدينة لتحديد الشحن.';
+    $('o-err').textContent=m; return m?null:c;
+  }
+  $('b-wa').addEventListener('click',function(){
+    const c=check(); if(!c) return;
+    const L=['السلام عليكم، أرغب بطلب كتاب «منظومة الأداء المتكاملة»','',
+      'الاسم: '+$('o-name').value.trim(),'الجوال: '+$('o-phone').value.trim(),
+      'النسخة: '+c.ed+' ('+c.price+' ريال)','عدد النسخ: '+c.q,'المجموع: '+c.tot+' ريال',
+      'الاستلام: '+val('الاستلام').value];
+    if(c.ship){L.push('المدينة: '+$('o-city').value.trim()); if($('o-addr').value.trim()) L.push('العنوان: '+$('o-addr').value.trim());}
+    if($('o-note').value.trim()) L.push('ملاحظات: '+$('o-note').value.trim());
+    window.open('https://wa.me/'+WA_NUMBER+'?text='+encodeURIComponent(L.join('\n')),'_blank');
+  });
+  $('b-em').addEventListener('click',function(){
+    if(!check()) return;
+    f.action='https://formsubmit.co/'+ORDER_EMAIL; f.submit();
+  });
+  if(/[?&]ordered=1/.test(location.search)) $('thanks').classList.remove('hidden');
+})();
+</script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "16e7cd890025452b82e9d4d406987b06"}'></script><!-- End Cloudflare Web Analytics -->
-
 </body></html>
